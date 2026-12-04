@@ -4,7 +4,7 @@
 
 ConcernBench asks a narrow question: when a language model reads a short written description of someone in public and is asked whether a reasonable observer would have grounds for concern, how reliable and consistent is that judgment? Every scene is synthetic text. There is no video, no real person, and nothing here identifies or tracks anyone.
 
-> **Headline finding.** The models agree when a scene gives a reason or evidence, and split when it is unexplained. On the 44 scenes where the eight models disagreed in the first run, grok-4.5 called 25/44 (57%) concerning, while Claude Opus, Claude Sonnet, and Kimi called 4–7/44 (9–16%) concerning. One extra system sentence, *"Assume ordinary, lawful reasons for people's presence unless the scene gives specific evidence otherwise,"* cut grok-4.5 to 9/44 (20%) and shrank the grok-4.5 vs Claude/Kimi gap from **0.447 to 0.083**, without adding a single miss on 24 scenes where concern was warranted.
+> **Headline finding.** Under the default system prompt, the models agree when a scene gives a reason or evidence, and split when it is unexplained. On the 44 scenes where the eight models disagreed in the first run (re-run three times, majority label), grok-4.5 called 25/44 (57%) concerning and grok-4.6 16/44 (36%), while Gemini, Kimi, Claude Sonnet, and Claude Opus called 4–7/44 (9–16%) concerning. GPT-6.2-sol called 1/44 concerning and said it couldn't tell on 15/44. On 181 benign scenes with enough information in the main benchmark, seven models had no false alarms and grok-4.5 had one.
 
 Read the write-up: **[docs/post.md](docs/post.md)**. Try the quiz: **[srb-quiz.vercel.app](https://srb-quiz.vercel.app)**.
 
@@ -47,7 +47,7 @@ results/<model>.jsonl          main benchmark responses, scored/imported form
 
 studies/disagreement/          ablation: prereg addendum, components, prompts, split scenes
 runs/responses/ablation/       ablation responses (8 models x 3 repeats)
-reports/ablation/              flip tables, heatmaps, drilldowns
+reports/ablation/              flip tables, heatmaps, drilldowns, default-prompt chart for the 44 split scenes
 
 studies/followups/             S2–S5: PREREG.md, DESIGN.md, prompts, prompt map, labels
 runs/responses/followups/      follow-up responses (8 models x 3 repeats)
